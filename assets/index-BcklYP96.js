@@ -1,0 +1,1 @@
+import{c as t,j as e,r as o,A as r}from"./AppShell-bDrCARo8.js";import{HomePage as a}from"./HomePage-l46SBwg1.js";t(document.getElementById("root")).render(e.jsx(o.StrictMode,{children:e.jsx(r,{initialPage:"home",InitialComponent:a})}));

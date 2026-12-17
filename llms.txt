@@ -1,0 +1,60 @@
+# Qonverge
+
+> Qonverge is a quantum–classical computing platform that helps hardware and software companies design, evaluate and optimize integrated computing systems. Powered by the Qonverge Engine, its products support quantum error correction, application-level resource estimation and system orchestration.
+
+The Qonverge Engine models QPUs, control electronics, cryo-to-rack syndrome links, classical CPU/GPU decoder pools and magic-state factories. All performance figures on this site come from hardware-calibrated timing simulations rather than live hardware telemetry.
+
+## Product & Maturity Status
+
+Qonverge offers **three core products** built on one shared, hardware-grounded **Qonverge Engine**, plus **eight public browser demonstrations** and a **five-year development roadmap**:
+
+- **Qonverge QEC** — *Available now via pilot access*: Full-stack timing simulation of streaming quantum error correction across QPU, controller, link, and classical decoder timings. Pinpoints where shots lose time, measures backlog, and ranks architectural upgrades. Run by the Qonverge team on partner hardware timings. ([Products · Qonverge QEC](https://qonverge.tech/products/#explorations))
+- **Qonverge Resource Estimation** — *Preview*: Coupled application-to-hardware resource sizing that estimates physical qubits, magic-state factories, decoder fleets, syndrome link bandwidth, and wall-clock runtime including decoding and magic-state wait stalls. ([Products · Resource Estimation](https://qonverge.tech/products/#estimation))
+- **Qonverge System Orchestration** — *In development*: Multi-job co-scheduling across shared QPU regions, syndrome links, classical decoders, and magic-state factories to keep real-time decoding within deadlines. ([Products · System Orchestration](https://qonverge.tech/products/#orchestration))
+- **Eight Public Interactive Browser Demonstrations** — *Live in browser (no sign-up)*: Interactive visualizations replay precomputed traces from the Qonverge Engine in the browser. ([Demonstrations](https://qonverge.tech/tutorial/))
+- **Five-Year Development Roadmap (planned capabilities, not separate shipped products today)**: Calibration schedule and drift modeling, self-serve cloud access, partner hardware onboarding, hardware testbed validation, pilot orchestration installation, independent site replication, and supported quantum–HPC systems. ([Roadmap](https://qonverge.tech/roadmap/))
+
+## Technical Validation & Benchmark Summary
+
+### 1. HybridQC — System modeling with the Qonverge Engine
+- **Citation**: Panayiotis Christou, Shuwen Kan, Ying Mao. *HybridQC: Hardware-Grounded Simulation of Tightly Integrated Hybrid Quantum-Classical Systems*. **Accepted at 2026 ACM SIGOPS ATC** · [arXiv:2607.13352](https://arxiv.org/abs/2607.13352).
+- **Validation**: Unified resource graph modeling CPUs, GPUs, QPUs, control electronics, and links on one shared timeline. Processor timing validated against measured **IBM Quantum** and **D-Wave** hardware.
+
+### 2. TandemQEC — Streaming QEC & Joint Provisioning
+- **Citation**: Panayiotis Christou, Shuwen Kan, Rongda Kang, Hao Wang, Ying Mao. *TandemQEC: Joint Provisioning of Streaming Quantum Error Correction in Tightly-Integrated Quantum-Classical Systems*. [arXiv:2607.13351](https://arxiv.org/abs/2607.13351).
+- **Decoding pipeline validation**: **1.06%** median decoding pipeline latency error across the CPU/GPU decoding pipeline calibrated against hardware measurements.
+- **32-job joint provisioning speedup**:
+  - **4.17×** complete workload runtime speedup (**1,932 ms → 464 ms**) when jointly upgrading the shared syndrome link (**1 → 8 GB/s**) and classical decoder pool (**16 decoder slots**). Upgrading decoders alone gives 0% gain (`1,932 ms`, link saturated); upgrading the link alone gives ~2% gain (`1,892 ms`, decoders saturated).
+  - **4.92×** simulated per-shot speedup under the smaller 1-patch **Demo 7** configuration (165 rounds/shot, 1-round windows, 17-qubit patch per job, 4-round buffer, 0.1 µs link delay).
+- **Demo 7 validation agreement**: Simulated per-shot runtimes agree within **0.17%** maximum difference against the published `TandemQEC` study across 8-job and 32-job configurations (excluding the 32-job combined upgrade, where the published run includes an unmodeled host CPU setup/processing pool; with that host CPU pool modeled, agreement is **0.15%**).
+
+### 3. FTWeave — Coupled Logical Execution, Decoding & Magic-State Supply
+- **Citation**: Panayiotis Christou, Shuwen Kan, Ying Mao. *FTWeave: Composing Logical Execution, Real-Time Decoding, and Magic-State Supply in Tightly Integrated Quantum-Classical Systems*. [arXiv:2610.24344](https://arxiv.org/abs/2610.24344).
+- **Factory-scaling coupling result**: On a fault-tolerant multiplier workload, holding QEC protection work fixed predicts a **3.55×** speedup from adding magic-state factories, whereas coupled `FTWeave` simulation accounting for continuous error-correction syndromes generated during stalls yields **≈1.0×** speedup (decoders limit the gain).
+- **Featured coupled trace (Demo 8 / Explorer 2.5D Replay, d=3, 32-slot CPU decoder pool, 2 factory chains)**: **1.028 ms** logical runtime, **299.1 µs** decode wait, **184.8 µs** magic-state wait, and **1,346 µs** total trace duration including final drain tail (`1,346.4 µs`).
+
+## Pages
+
+- [Home](https://qonverge.tech/): Overview of the six-layer Qonverge Engine, joint-upgrade benchmark, and three-product platform.
+- [Products](https://qonverge.tech/products/): Detailed capabilities and maturity status for Qonverge QEC (available now via pilot access), Qonverge Resource Estimation (preview), and Qonverge System Orchestration (in development).
+- [Research](https://qonverge.tech/research/): Summaries, figures, and citations for HybridQC (2026 ACM SIGOPS ATC), TandemQEC, and FTWeave.
+- [Roadmap](https://qonverge.tech/roadmap/): Five-year plan from Qonverge QEC pilots and cloud platform development to partner hardware, testbed validation, pilot installations and supported quantum–HPC systems.
+- [Demonstrations](https://qonverge.tech/tutorial/): Eight interactive browser demonstrations replay precomputed traces from the Qonverge Engine.
+- [Work with us](https://qonverge.tech/work-with-us/): How hardware teams, software teams, and researchers engage for pilot access and custom timing simulations.
+
+## Public Interactive Demonstrations (All 8 Demos)
+
+- [The Basics](https://qonverge.tech/tutorial/#basics): Five-minute primer on qubits, surface-code error correction, syndromes, links, and decoders.
+- [Demo 1: One shot, step by step](https://qonverge.tech/tutorial/#one-shot): Exclusive execution — traces what happens step by step while a quantum chip protects its data (`d=3`, IBM QPU timings, 8 shots).
+- [Demo 2: Where the time goes](https://qonverge.tech/tutorial/#where-time-goes): Exclusive execution — quantifies classical decoding overhead, link delay, transfer time, and critical path.
+- [Demo 3: A decision in the middle](https://qonverge.tech/tutorial/#mid-shot): Exclusive execution — shows mid-shot branching stalls when the program needs a decoded result before continuing.
+- [Demo 4: When the decoder falls behind](https://qonverge.tech/tutorial/#decoder-behind): Exclusive execution — explores throughput limits, growing backlog, and buffer sizing when decoding is slower than QPU rounds.
+- [Demo 5: Shared execution, one system](https://qonverge.tech/tutorial/#many-jobs): Shared execution — shows link and decoder queueing when 1 to 32 concurrent jobs share one link and decoder pool.
+- [Demo 6: Upgrade the right thing](https://qonverge.tech/tutorial/#right-upgrade): Shared execution — compares decoder-only, link-only, and joint link + decoder upgrades (`1 → 8 GB/s`, `1 → 16` decoder slots).
+- [Demo 7: Realistic settings](https://qonverge.tech/tutorial/#at-scale): Shared execution — long-run 165-round memory experiment (4-round buffer, 0.1 µs link delay, `4.92×` simulated per-shot speedup) checked against the published TandemQEC study (`≤0.17%` max difference; `0.15%` with host CPU pool modeled).
+- [Demo 8: Full-stack fault-tolerant replay](https://qonverge.tech/tutorial/#whole-machine): Full-stack fault-tolerant execution — 3D replay of coupled FTWeave trace (`1.028 ms` logical runtime, `299.1 µs` decode wait, `184.8 µs` magic-state wait, `1,346 µs` trace with drain tail) with two magic-state factory chains, T-state store, QEC controller, and 32-slot CPU decoder pool.
+
+## Contact & Team
+
+- Team authors listed on the papers: Panayiotis Christou, Shuwen Kan, Rongda Kang, Hao Wang, Ying Mao.
+- Engagement inquiries and pilot access requests: [Work with us](https://qonverge.tech/work-with-us/#contact) · [TandemQEC preprint](https://arxiv.org/abs/2607.13351).

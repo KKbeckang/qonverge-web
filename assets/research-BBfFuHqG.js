@@ -1,0 +1,1 @@
+import{c as r,j as e,r as t,A as o}from"./AppShell-bDrCARo8.js";import{ResearchPage as a}from"./ResearchPage-Dc6s2SlY.js";r(document.getElementById("root")).render(e.jsx(t.StrictMode,{children:e.jsx(o,{initialPage:"research",InitialComponent:a})}));

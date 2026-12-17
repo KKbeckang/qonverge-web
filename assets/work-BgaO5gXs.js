@@ -1,0 +1,1 @@
+import{c as e,j as t,r as o,A as r}from"./AppShell-bDrCARo8.js";import{WorkPage as a}from"./WorkPage-DvGTRMIi.js";e(document.getElementById("root")).render(t.jsx(o.StrictMode,{children:t.jsx(r,{initialPage:"work",InitialComponent:a})}));

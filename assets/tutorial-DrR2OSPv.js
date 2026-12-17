@@ -1,0 +1,1 @@
+import{c as o,j as t,r,A as e}from"./AppShell-bDrCARo8.js";import{T as a}from"./TutorialApp-DBYCFqhL.js";o(document.getElementById("root")).render(t.jsx(r.StrictMode,{children:t.jsx(e,{initialPage:"tutorial",InitialComponent:a})}));

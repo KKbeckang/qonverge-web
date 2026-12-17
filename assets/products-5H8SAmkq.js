@@ -1,0 +1,1 @@
+import{c as e,j as t,r as o,A as r}from"./AppShell-bDrCARo8.js";import{ProductsPage as s}from"./ProductsPage-D6gpT_RN.js";e(document.getElementById("root")).render(t.jsx(o.StrictMode,{children:t.jsx(r,{initialPage:"products",InitialComponent:s})}));

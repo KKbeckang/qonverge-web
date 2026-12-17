@@ -1,0 +1,1 @@
+import{c as e,j as t,r as o,A as r}from"./AppShell-bDrCARo8.js";import{RoadmapPage as a}from"./RoadmapPage-DlpF8-XU.js";e(document.getElementById("root")).render(t.jsx(o.StrictMode,{children:t.jsx(r,{initialPage:"roadmap",InitialComponent:a})}));

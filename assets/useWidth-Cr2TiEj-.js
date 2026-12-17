@@ -1,0 +1,1 @@
+import{r}from"./AppShell-bDrCARo8.js";function a(e=800){const s=r.useRef(null),[o,n]=r.useState(e);return r.useEffect(()=>{const t=s.current;if(!t)return;n(t.clientWidth||e);const c=new ResizeObserver(([u])=>n(Math.max(280,u.contentRect.width)));return c.observe(t),()=>c.disconnect()},[e]),[s,o]}export{a as u};
